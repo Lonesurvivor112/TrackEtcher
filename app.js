@@ -879,7 +879,16 @@ async function runYtm() {
     const before = await sync.readFile(ytm.SNAPSHOT_PATH);
     const startedAt = Date.now();
     try {
-      await sync.runWorkflow(ytm.WORKFLOW_FILE);
+      // A workflow committed moments ago can 404 until GitHub has registered it,
+      // so a 404 is retried for ~20s before it's blamed on the token.
+      for (let tries = 1; ; tries++) {
+        try { await sync.runWorkflow(ytm.WORKFLOW_FILE); break; }
+        catch (e) {
+          if (e.status !== 404 || tries >= 6) throw e;
+          setJob('<span class="spinner"></span>Waiting for GitHub to pick up the workflow…');
+          await new Promise(r => setTimeout(r, 4000));
+        }
+      }
     } catch (e) {
       if (e.status === 403 || e.status === 404) throw new SetupNeeded("Your GitHub token isn't allowed to start the workflow yet. Give it <strong>Actions: Read and write</strong> (step 2).");
       throw e;
