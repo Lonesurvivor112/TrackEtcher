@@ -4,7 +4,7 @@
 
 /* Bump VERSION whenever the app files change: it re-primes the cache so an
    installed phone picks the new code up on its next open. */
-var VERSION = 'v1';
+var VERSION = 'v2';
 /* Every app under <user>.github.io shares ONE origin, and so one Cache
    Storage. The prefix keeps this app's caches apart, and the cleanup below
    only ever deletes caches carrying it, never a sibling app's. */

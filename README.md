@@ -33,7 +33,7 @@ A GitHub Action in your private data repo runs the script for you. Click **Sync*
    - On a computer, open [music.youtube.com](https://music.youtube.com) in Chrome or Edge, signed in.
    - Press <kbd>F12</kbd> → **Network**, and type `browse` in the filter box.
    - Click **Library** in YouTube Music so requests show up.
-   - Right-click a `browse` request → **Copy** → **Copy request headers**.
+   - Right-click a `browse` request → **Copy** → **Copy as cURL (bash)**. Paste the whole thing; it holds the headers and your sign-in cookie.
    - (Firefox: click the request → **Headers** → switch on **Raw** → copy the request headers.)
 4. In your private repo, go to **Settings → Secrets and variables → Actions → New repository secret**. Name it `YTM_HEADERS` and paste the headers.
 

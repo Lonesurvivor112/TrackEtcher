@@ -768,9 +768,9 @@ const HEADERS_HOWTO = `
     <li>On a computer, open <a href="https://music.youtube.com" target="_blank" rel="noopener noreferrer">music.youtube.com</a> in Chrome or Edge, signed in to your account.</li>
     <li>Press <kbd>F12</kbd> and open the <strong>Network</strong> tab. Type <code>browse</code> in its filter box.</li>
     <li>Click <strong>Library</strong> in YouTube Music so requests appear.</li>
-    <li>Right-click a <code>browse</code> request → <strong>Copy</strong> → <strong>Copy request headers</strong>.</li>
+    <li>Right-click a <code>browse</code> request → <strong>Copy</strong> → <strong>Copy as cURL (bash)</strong>. Paste the whole thing; it holds the headers and your sign-in cookie.</li>
   </ol>
-  <p class="hint">Firefox: click the request, open <strong>Headers</strong>, switch on <strong>Raw</strong> next to Request Headers and copy them all.</p>`;
+  <p class="hint">Firefox: click the request, open <strong>Headers</strong>, switch on <strong>Raw</strong> next to Request Headers and copy them all. Plain headers work too.</p>`;
 
 function openYtmSetup(reason) {
   const on = state.sync.connected;

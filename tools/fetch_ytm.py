@@ -20,7 +20,8 @@ It runs in two places, and is the same file in both:
     then load the file in TrackEtcher with "Import YouTube Music file".
 
 The headers are the request headers of any signed-in music.youtube.com request
-(DevTools > Network > a "browse" request > Copy request headers). They hold
+(DevTools > Network > a "browse" request > Copy > Copy as cURL (bash), or the
+plain Request Headers from Firefox's Raw view). They hold
 your login cookie: treat them like a password and never commit them.
 
 Any error stops the run with a non-zero exit and writes nothing, so a partial
@@ -30,6 +31,7 @@ snapshot can never make TrackEtcher think songs were removed.
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -72,6 +74,21 @@ def retry(what, fn, attempts=3):
 
 # ---------------------------------------------------------------- auth
 
+CURL_ARG = re.compile(
+    r"""(?:^|\s)(-H|--header|-b|--cookie)\s+\$?(['"])((?:\\.|(?!\2).)*)\2""", re.S)
+
+
+def curl_to_headers(text):
+    """'Copy as cURL (bash)' or '(cmd)' -> raw 'name: value' header lines."""
+    if '^"' in text:  # cmd format escapes everything with ^
+        text = re.sub(r"\^(.)", r"\1", text)
+    lines = []
+    for flag, _q, value in CURL_ARG.findall(text):
+        value = re.sub(r"""\\(['"\\])""", r"\1", value)
+        lines.append("cookie: " + value if flag in ("-b", "--cookie") else value)
+    return "\n".join(lines)
+
+
 def load_auth(headers_file):
     """-> the auth string YTMusic() takes, from raw headers or a browser.json."""
     if headers_file:
@@ -94,7 +111,11 @@ def load_auth(headers_file):
             json.loads(text)
             return text
         except ValueError:
-            fail("The headers look like JSON but don't parse. Paste the raw request headers instead.")
+            fail("The headers look like JSON but don't parse. Paste the 'Copy as cURL (bash)' text instead.")
+
+    # Edge/Chrome "Copy as cURL" (bash or cmd)? Turn it into plain headers.
+    if re.match(r"curl(\.exe)?\s", text):
+        text = curl_to_headers(text)
 
     from ytmusicapi import setup
     try:
