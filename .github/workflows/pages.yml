@@ -1,0 +1,48 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; let a run in progress finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      # Plain static files - nothing to build. tools/fetch_ytm.py ships too:
+      # the app copies it into your private repo, and offers it as a download
+      # for running on your own PC. The icon sources and tests stay behind.
+      - name: Stage the site
+        run: |
+          mkdir -p _site/icons _site/tools
+          cp index.html app.js store.js sync.js ytm.js sw.js styles.css manifest.webmanifest _site/
+          cp icons/*.png icons/icon.svg _site/icons/
+          cp tools/fetch_ytm.py _site/tools/
+          touch _site/.nojekyll
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

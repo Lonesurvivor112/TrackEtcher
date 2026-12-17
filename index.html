@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Locks down what the page may load and talk to. Scripts only from this
+     site; network only to GitHub's API (cloud sync and the YouTube Music
+     snapshot). Thumbnails only from YouTube's image hosts. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://i.ytimg.com https://*.googleusercontent.com https://*.ggpht.com; connect-src 'self' https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>TrackEtcher</title>
+<meta name="description" content="An archive of your YouTube Music library: remember every song, even after it's deleted.">
+
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#0e1116">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TrackEtcher">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="logo"><img src="./icons/icon.svg" alt="" class="logo-mark"><span class="logo-text">TrackEtcher</span></a>
+    <nav>
+      <a href="#/" data-nav="home">Home</a>
+      <a href="#/lost" data-nav="lost">Lost &amp; Found<span class="navcount" id="lost-count" hidden></span></a>
+      <a href="#/songs" data-nav="songs">Songs</a>
+      <a href="#/playlists" data-nav="playlists">Playlists</a>
+    </nav>
+    <button class="syncpill" id="sync-pill" hidden aria-label="Cloud sync status"></button>
+    <button class="iconbtn" id="settings-btn" aria-label="Sync and backup" title="Sync &amp; backup">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12.5 3.5 3.5 0 0 0 6 19z"/><path d="M12 12v6M9.5 15.5 12 18l2.5-2.5"/></svg>
+    </button>
+    <button class="btn primary" id="ytm-btn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2M3 12A9 9 0 0 1 18.5 5.8"/><path d="M18.5 2v3.8h-3.8M5.5 22v-3.8h3.8"/></svg><span>Sync</span></button>
+  </header>
+  <main id="view"><div class="loading">Opening your archive…</div></main>
+  <dialog id="dlg"><div id="dlg-body"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "TrackEtcher",
+  "short_name": "TrackEtcher",
+  "description": "An archive of your YouTube Music library: remember every song, even after it's deleted.",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "theme_color": "#0e1116",
+  "background_color": "#0e1116",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["music", "utilities", "lifestyle"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "./icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

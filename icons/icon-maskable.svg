@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="TrackEtcher">
+  <title>TrackEtcher</title>
+  <rect x="0" y="0" width="512" height="512" rx="0" ry="0" fill="#12806F"/>
+  <circle cx="244.5" cy="267.5" r="108.0" fill="none" stroke="#FFFFFF" stroke-width="18.7"/>
+  <circle cx="244.5" cy="267.5" r="70.6" fill="none" stroke="#8FD9CC" stroke-width="7.2"/>
+  <circle cx="244.5" cy="267.5" r="25.9" fill="#FFFFFF"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="17.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 362.6 140.8 L 362.6 234.4 L 313.6 283.4"/>
+  </g>
+</svg>

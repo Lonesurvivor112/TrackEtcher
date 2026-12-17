@@ -1,0 +1,18 @@
+# This repo is PUBLIC. Your archive and your YouTube Music sign-in must never
+# land in it. The archive lives in the browser (IndexedDB) and, optionally, in
+# a separate private repo via cloud sync.
+*backup*.json
+trackEtcher-db*.json
+trackEtcher-*.csv
+ytm-library*.json
+*headers*
+browser.json
+conflicts/
+data/
+
+# local tooling
+.claude/settings.local.json
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
